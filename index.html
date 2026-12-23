@@ -69,3 +69,6 @@ function saveTasks(){localStorage.setItem("smg_tasks",JSON.stringify(tasks));ren
 $("addTask").onclick=()=>{let v=$("task").value.trim();if(v){tasks.push(v);$("task").value="";saveTasks()}};
 $("task").addEventListener("keydown",e=>{if(e.key==="Enter")$("addTask").click()});
 $("notes").value=localStorage.getItem("smg_notes")||"";$("notes").addEventListener("input",()=>{localStorage.setItem("smg_notes",$("notes").value);$("saved").textContent=tr("autosave")});
+ </script>
+</body>
+</html>
