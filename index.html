@@ -102,5 +102,56 @@ $("addTask").onclick=()=>{let v=$("task").value.trim();if(v){tasks.push(v);$("ta
 $("task").addEventListener("keydown",e=>{if(e.key==="Enter")$("addTask").click()});
 $("notes").value=localStorage.getItem("smg_notes")||"";$("notes").addEventListener("input",()=>{localStorage.setItem("smg_notes",$("notes").value);$("saved").textContent=tr("autosave")});
  </script>
+
+<script type="module">
+import {
+  registerUser,
+  loginUser,
+  loginWithGoogle
+} from "./auth.js";
+
+const $ = id => document.getElementById(id);
+
+const message = $("authMessage");
+
+$("registerBtn").addEventListener("click", async () => {
+  try {
+    const name = $("authName").value.trim();
+    const email = $("authEmail").value.trim();
+    const password = $("authPassword").value;
+
+    if (!name || !email || !password) {
+      message.textContent = "Remplis tous les champs.";
+      return;
+    }
+
+    await registerUser(name, email, password);
+    message.textContent = "Compte créé avec succès !";
+  } catch (error) {
+    message.textContent = "Erreur : " + error.message;
+  }
+});
+
+$("loginBtn").addEventListener("click", async () => {
+  try {
+    await loginUser(
+      $("authEmail").value.trim(),
+      $("authPassword").value
+    );
+    message.textContent = "Connexion réussie !";
+  } catch (error) {
+    message.textContent = "Erreur : " + error.message;
+  }
+});
+
+$("googleBtn").addEventListener("click", async () => {
+  try {
+    await loginWithGoogle();
+    message.textContent = "Connexion Google réussie !";
+  } catch (error) {
+    message.textContent = "Erreur : " + error.message;
+  }
+});
+</script>
 </body>
 </html>
