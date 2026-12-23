@@ -32,7 +32,39 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 <div class="wrap">
 <header><div class="brand"><div class="logo">✦</div><div>BelacStudy Int<small>LEARN • CREATE • GROW</small></div></div>
 <select class="lang" id="language" aria-label="Language"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select></header>
-<main>
+<main> 
+ <section class="card" id="authSection" style="margin:20px 0;">
+  <h2>Bienvenue sur BelacStudy Int</h2>
+  <p class="muted">Connecte-toi pour retrouver ton espace étudiant.</p>
+
+  <div class="field">
+    <label>Nom complet (inscription)</label>
+    <input id="authName" type="text" placeholder="Ton nom">
+  </div>
+
+  <div class="field">
+    <label>Adresse e-mail</label>
+    <input id="authEmail" type="email" placeholder="nom@email.com">
+  </div>
+
+  <div class="field">
+    <label>Mot de passe</label>
+    <input id="authPassword" type="password" placeholder="Au moins 6 caractères">
+  </div>
+
+  <div class="row">
+    <button class="btn" id="registerBtn">Créer un compte</button>
+    <button class="btn secondary" id="loginBtn">Se connecter</button>
+  </div>
+
+  <button class="btn secondary" id="googleBtn" style="width:100%;margin-top:10px;">
+    Continuer avec Google
+  </button>
+
+  <div class="result" id="authMessage" aria-live="polite">
+    Tu peux utiliser les outils sans compte.
+  </div>
+</section>
 <section class="hero"><div><div class="eyebrow" data-i18n="eyebrow">Ton espace d'étude intelligent</div><h1 data-i18n="heroTitle">Étudie mieux.<br><span class="gradient">Va plus loin.</span></h1><p data-i18n="heroText">Des outils simples et gratuits pour organiser tes révisions, suivre tes objectifs et gagner du temps — où que tu sois.</p></div>
 <div class="hero-card"><div class="orb">✧</div><strong data-i18n="heroCardTitle">Ton prochain progrès commence ici.</strong><p data-i18n="heroCardText">Un espace clair, sans distraction, pour transformer tes petites sessions en grandes avancées.</p><div class="stats"><div><b>3</b><span data-i18n="languages">LANGUES</span></div><div><b>100%</b><span data-i18n="free">GRATUIT AU DÉPART</span></div><div><b>24/7</b><span data-i18n="access">ACCÈS</span></div></div></div></section>
 <div class="section-head"><div><h2 data-i18n="toolsTitle">Ta boîte à outils</h2><p data-i18n="toolsSub">Choisis un outil et commence tout de suite.</p></div></div>
