@@ -102,8 +102,7 @@ $("addTask").onclick=()=>{let v=$("task").value.trim();if(v){tasks.push(v);$("ta
 $("task").addEventListener("keydown",e=>{if(e.key==="Enter")$("addTask").click()});
 $("notes").value=localStorage.getItem("smg_notes")||"";$("notes").addEventListener("input",()=>{localStorage.setItem("smg_notes",$("notes").value);$("saved").textContent=tr("autosave")});
  </script>
-
-<script type="module">
+ 
 <script type="module">
   import {
     registerUser,
