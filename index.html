@@ -114,44 +114,65 @@ const $ = id => document.getElementById(id);
 
 const message = $("authMessage");
 
-$("registerBtn").addEventListener("click", async () => {
-  try {
-    const name = $("authName").value.trim();
-    const email = $("authEmail").value.trim();
-    const password = $("authPassword").value;
+function showMessage(text) {
+  if (message) message.textContent = text;
+}
 
-    if (!name || !email || !password) {
-      message.textContent = "Remplis tous les champs.";
-      return;
+// INSCRIPTION
+const registerBtn = $("registerBtn");
+
+if (registerBtn) {
+  registerBtn.addEventListener("click", async () => {
+    try {
+      const name = $("authName")?.value.trim();
+      const email = $("authEmail")?.value.trim();
+      const password = $("authPassword")?.value;
+
+      if (!name || !email || !password) {
+        showMessage("Remplis tous les champs.");
+        return;
+      }
+
+      await registerUser(name, email, password);
+      showMessage("Compte créé avec succès !");
+    } catch (error) {
+      showMessage("Erreur : " + error.message);
     }
+  });
+}
 
-    await registerUser(name, email, password);
-    message.textContent = "Compte créé avec succès !";
-  } catch (error) {
-    message.textContent = "Erreur : " + error.message;
-  }
-});
+// CONNEXION EMAIL
+const loginBtn = $("loginBtn");
 
-$("loginBtn").addEventListener("click", async () => {
-  try {
-    await loginUser(
-      $("authEmail").value.trim(),
-      $("authPassword").value
-    );
-    message.textContent = "Connexion réussie !";
-  } catch (error) {
-    message.textContent = "Erreur : " + error.message;
-  }
-});
+if (loginBtn) {
+  loginBtn.addEventListener("click", async () => {
+    try {
+      await loginUser(
+        $("authEmail").value.trim(),
+        $("authPassword").value
+      );
 
-$("googleBtn").addEventListener("click", async () => {
-  try {
-    await loginWithGoogle();
-    message.textContent = "Connexion Google réussie !";
-  } catch (error) {
-    message.textContent = "Erreur : " + error.message;
-  }
-});
+      showMessage("Connexion réussie !");
+    } catch (error) {
+      showMessage("Erreur : " + error.message);
+    }
+  });
+}
+
+// CONNEXION GOOGLE
+const googleBtn = $("googleBtn");
+
+if (googleBtn) {
+  googleBtn.addEventListener("click", async () => {
+    try {
+      showMessage("Connexion Google en cours...");
+      await loginWithGoogle();
+      showMessage("Connexion Google réussie !");
+    } catch (error) {
+      showMessage("Erreur : " + error.message);
+    }
+  });
+}
 </script>
 </body>
 </html>
