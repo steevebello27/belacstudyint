@@ -3,7 +3,7 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth
 import { getFirestore } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCqPqhpCNmvfjv28OaxmKK7MxPKdOX3Hys",
+  apiKey: "AIzaSyDyrvAZP_tz48IIW3zOvK-TMHfuhBV7NWs",
   authDomain: "belacstudy-int.firebaseapp.com",
   projectId: "belacstudy-int",
   storageBucket: "belacstudy-int.firebasestorage.app",
